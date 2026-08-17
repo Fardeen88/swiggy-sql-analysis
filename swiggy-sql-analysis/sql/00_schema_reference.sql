@@ -1,0 +1,42 @@
+-- ============================================================
+-- Dataset Schema — Quick Reference
+-- Database: workspace.swiggy
+-- ============================================================
+
+-- fact_transactions (main table, 158,400 rows)
+-- ------------------------------------------------------------
+-- transaction_id             STRING/INT   unique transaction id
+-- customer_id                INT          FK -> dim_customer
+-- transaction_date           DATE
+-- transaction_time           TIME
+-- restaurant_product_id      INT          FK -> dim_restaurant_product
+-- quantity                   INT
+-- gross_amount                DECIMAL
+-- coupon_used_flag           BOOLEAN
+-- coupon_id                  INT          FK -> dim_coupon
+-- coupon_discount_amount     DECIMAL
+-- membership_benefit_amount  DECIMAL
+-- total_discount_amount      DECIMAL
+-- net_amount                 DECIMAL
+-- geo_id                     INT          FK -> dim_geo
+-- city                       STRING
+-- device_type                STRING
+-- campaign_exposed_flag      BOOLEAN
+-- campaign_id                INT          FK -> dim_campaign
+-- ad_clicked_flag            BOOLEAN
+-- surge_flag                 BOOLEAN
+-- raining_flag                BOOLEAN
+-- delivery_success_flag      BOOLEAN
+-- delivery_minutes           INT
+-- rating                     DECIMAL
+
+-- Dimension Tables
+-- ------------------------------------------------------------
+-- dim_customer            -> customer_id, customer_name, gender, age,
+--                             signup_date, membership_tier
+-- dim_geo                 -> geo_id, city, state, pincode
+-- dim_restaurant_product  -> restaurant_product_id, restaurant_name,
+--                             product_name, cuisine_tag, list_price
+-- dim_coupon              -> coupon_id, coupon_name, discount_type,
+--                             discount_value, max_discount, min_order
+-- dim_campaign             -> campaign_id, campaign_name, channel, objective
